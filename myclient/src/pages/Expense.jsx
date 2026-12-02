@@ -148,6 +148,32 @@ function Expense()  {
     "bg-slate-100 text-slate-600",
   ];
 
+
+const handleDelete = async (id) => {
+  const confirmDelete = window.confirm(
+    "Are you sure you want to delete this expense?"
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+    setError("");
+    setSuccess("");
+
+    await axios.delete(`${API}/delete-expense/${id}`);
+
+    setSuccess("Expense deleted successfully!");
+
+    await fetchExpenses();
+
+  } catch (err) {
+    setError(
+      err.response?.data?.message || "Failed to delete expense."
+    );
+  }
+};
+
+
   return (
     <div className="min-h-screen bg-[#f7f8fa] text-slate-800">
       <aside className="fixed left-0 top-0 hidden h-screen w-64 border-r border-slate-200 bg-white p-6 lg:block">
@@ -434,6 +460,9 @@ function Expense()  {
                       <th className="px-6 py-4 text-right font-semibold">
                         Amount
                       </th>
+                      <th className="px-6 py-4 text-center font-semibold">
+                      Action
+                    </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -477,6 +506,17 @@ function Expense()  {
                           <td className="px-6 py-4 text-right text-sm font-bold text-slate-900">
                             {formatCurrency(Number(expense.amount))}
                           </td>
+                          
+                          <td className="px-6 py-4 text-center">
+                            <button
+                              onClick={() => handleDelete(expense._id)}
+                              className="rounded-lg p-2 text-red-500 transition hover:bg-red-50 hover:text-red-700"
+                              title="Delete expense"
+                            >
+                              <Trash2 size={18} />
+                            </button>
+                          </td>
+
                         </tr>
                       );
                     })}

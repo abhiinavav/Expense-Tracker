@@ -9,7 +9,7 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
+
 app.use(express.json());
 
 app.use(
@@ -18,13 +18,13 @@ app.use(
   })
 );
 
-// Database connection
+
 connectDB();
 
-// Routes
+
 app.use(router);
 
-// Server
+
 
 
 app.listen(9000, () => {
